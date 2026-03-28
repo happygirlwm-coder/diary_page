@@ -500,7 +500,7 @@
     <div class="panel-dot"></div>
     <div class="panel-dot"></div>
   </div>
-  <div class="share-title">分享這個月的回憶</div>
+  <div class="share-title">分享與毛孩的這個月 🐾</div>
   <div class="share-row">
 
     <button class="share-btn btn-ig-post" onclick="share('ig')">
@@ -543,59 +543,70 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ── Demo photo data (using Unsplash placeholder photos) ──
+// ── 與寵物的合照 (人 + 寵物) ──
 const PHOTOS = {
-  // key = "month-day"
-  "1-3":  { src:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80", hero:true },
-  "1-7":  { src:"https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" },
-  "1-12": { src:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80" },
-  "1-15": { src:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" },
-  "1-20": { src:"https://images.unsplash.com/photo-1433838552652-f9a46b332c40?w=600&q=80" },
-  "1-25": { src:"https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80" },
+  // 一月 — 冬日抱貓 / 抱狗
+  "1-3":  { src:"https://images.unsplash.com/photo-1548366086-7f1b76106622?w=600&q=80", hero:true },  // 人抱貓
+  "1-7":  { src:"https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" },           // 人與黃金獵犬
+  "1-12": { src:"https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&q=80" },           // 橘貓近拍
+  "1-15": { src:"https://images.unsplash.com/photo-1560807707-8cc77767d783?w=600&q=80" },              // 人與狗狗
+  "1-20": { src:"https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" },           // 狗狗與主人
+  "1-25": { src:"https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80" },           // 人與柴犬
 
-  "2-2":  { src:"https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=600&q=80", hero:true },
-  "2-9":  { src:"https://images.unsplash.com/photo-1501179691627-eeaa65ea017c?w=600&q=80" },
-  "2-14": { src:"https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=600&q=80" },
-  "2-22": { src:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" },
+  // 二月 — 情人節與毛孩
+  "2-2":  { src:"https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80", hero:true },// 人抱小狗
+  "2-9":  { src:"https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600&q=80" },           // 貓咪
+  "2-14": { src:"https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80" },           // 人與貓咪合照
+  "2-22": { src:"https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=80" },           // 狗狗特寫
 
-  "3-5":  { src:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=600&q=80", hero:true },
-  "3-11": { src:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80" },
-  "3-18": { src:"https://images.unsplash.com/photo-1431794062232-2a99a5431c6c?w=600&q=80" },
-  "3-26": { src:"https://images.unsplash.com/photo-1434394354979-a235cd36269d?w=600&q=80" },
+  // 三月 — 春日散步
+  "3-5":  { src:"https://images.unsplash.com/photo-1601758174493-45d0a4d3e407?w=600&q=80", hero:true },// 人抱柴犬
+  "3-11": { src:"https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80" },           // 狗狗草地
+  "3-18": { src:"https://images.unsplash.com/photo-1568572933382-74d440ac117a?w=600&q=80" },           // 人與米格魯
+  "3-26": { src:"https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=600&q=80" },              // 狗狗戶外
 
-  "4-4":  { src:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80", hero:true },
-  "4-10": { src:"https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80" },
-  "4-19": { src:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80" },
+  // 四月 — 賞花帶狗
+  "4-4":  { src:"https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=600&q=80", hero:true },// 人與白色貴賓
+  "4-10": { src:"https://images.unsplash.com/photo-1544568100-847a948585b9?w=600&q=80" },              // 人與大狗
+  "4-19": { src:"https://images.unsplash.com/photo-1606425271394-c3ca9aa1fc06?w=600&q=80" },           // 貓咪在懷
 
-  "5-1":  { src:"https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=600&q=80", hero:true },
-  "5-8":  { src:"https://images.unsplash.com/photo-1490750967868-88df5691cc76?w=600&q=80" },
-  "5-13": { src:"https://images.unsplash.com/photo-1463947628408-f8581a2f4aca?w=600&q=80" },
-  "5-21": { src:"https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?w=600&q=80" },
-  "5-29": { src:"https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=600&q=80" },
+  // 五月 — 假日出遊
+  "5-1":  { src:"https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80", hero:true },   // 人與黃金獵犬大合照
+  "5-8":  { src:"https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" },           // 狗狗戶外
+  "5-13": { src:"https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=600&q=80" },           // 人抱狗特寫
+  "5-21": { src:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" },              // 兩隻狗與主人
+  "5-29": { src:"https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&q=80" },           // 貓咪
 
-  "6-6":  { src:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80", hero:true },
-  "6-16": { src:"https://images.unsplash.com/photo-1504198453319-5ce911bafcde?w=600&q=80" },
-  "6-24": { src:"https://images.unsplash.com/photo-1427842010010-20b9d2e1b809?w=600&q=80" },
+  // 六月 — 夏日冰淇淋配毛孩
+  "6-6":  { src:"https://images.unsplash.com/photo-1415369629372-26f2fe60c467?w=600&q=80", hero:true },// 人與貓咪
+  "6-16": { src:"https://images.unsplash.com/photo-1601758174493-45d0a4d3e407?w=600&q=80" },           // 抱著狗狗
+  "6-24": { src:"https://images.unsplash.com/photo-1560807707-8cc77767d783?w=600&q=80" },              // 人與狗
 
-  "7-7":  { src:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80", hero:true },
-  "7-15": { src:"https://images.unsplash.com/photo-1501621965065-c6e1cf8f4c57?w=600&q=80" },
+  // 七月 — 海邊玩水
+  "7-7":  { src:"https://images.unsplash.com/photo-1517423568366-8b83523034fd?w=600&q=80", hero:true },// 人與狗大笑
+  "7-15": { src:"https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80" },           // 狗狗側臉
 
-  "8-8":  { src:"https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=600&q=80", hero:true },
-  "8-20": { src:"https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80" },
-  "8-28": { src:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80" },
+  // 八月 — 暑假日記
+  "8-8":  { src:"https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80", hero:true },// 抱著小狗
+  "8-20": { src:"https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600&q=80" },           // 貓咪睡覺
+  "8-28": { src:"https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=80" },           // 狗狗奔跑
 
-  "9-3":  { src:"https://images.unsplash.com/photo-1504198453319-5ce911bafcde?w=600&q=80", hero:true },
-  "9-15": { src:"https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=600&q=80" },
+  // 九月 — 秋天落葉
+  "9-3":  { src:"https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=600&q=80", hero:true },// 白色貴賓
+  "9-15": { src:"https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80" },           // 狗狗草地
 
-  "10-10": { src:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=80", hero:true },
-  "10-20": { src:"https://images.unsplash.com/photo-1433838552652-f9a46b332c40?w=600&q=80" },
+  // 十月 — 萬聖節裝扮
+  "10-10": { src:"https://images.unsplash.com/photo-1606425271394-c3ca9aa1fc06?w=600&q=80", hero:true },// 貓咪特寫
+  "10-20": { src:"https://images.unsplash.com/photo-1544568100-847a948585b9?w=600&q=80" },              // 人與大狗
 
-  "11-11": { src:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80", hero:true },
-  "11-22": { src:"https://images.unsplash.com/photo-1501179691627-eeaa65ea017c?w=600&q=80" },
+  // 十一月 — 窩在家
+  "11-11": { src:"https://images.unsplash.com/photo-1548366086-7f1b76106622?w=600&q=80", hero:true },  // 人抱貓
+  "11-22": { src:"https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" },          // 狗狗臥姿
 
-  "12-5":  { src:"https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=600&q=80", hero:true },
-  "12-15": { src:"https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=600&q=80" },
-  "12-25": { src:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" },
+  // 十二月 — 聖誕節
+  "12-5":  { src:"https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80", hero:true },  // 黃金獵犬大合照
+  "12-15": { src:"https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=600&q=80" },             // 狗狗戶外跑
+  "12-25": { src:"https://images.unsplash.com/photo-1568572933382-74d440ac117a?w=600&q=80" },          // 人與米格魯聖誕
 };
 
 const MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
@@ -647,7 +658,7 @@ function buildSections() {
       sec.innerHTML += `
         <div class="empty-month-state">
           <div class="empty-month-icon">📷</div>
-          <p>這個月還沒有記錄<br>快去拍下美好瞬間吧 ✨</p>
+          <p>這個月還沒有和毛孩的合照<br>快去拍下美好瞬間吧 ✨</p>
         </div>
       `;
     } else {
